@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palm Court residence</title>
+<meta name="description" content="Palm Court, a two-storey stone and glass residence set between palms. Walk through the front doors, see the setting and arrange a private viewing.">
+<meta name="theme-color" content="#23293a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323293a'/%3E%3Cpath d='M5 15 16 8l11 7M10 15v10M22 15v10M16 15v10' stroke='%23f6b98a' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="./img/sky.webp" fetchpriority="high">
+</head>
+<body>
+<a class="skip" href="#house">Skip to the house details</a>
+
+<header class="nav" id="nav">
+  <a class="name" href="#top">Palm Court</a>
+  <nav aria-label="Main">
+    <a href="#house">The house</a>
+    <a href="#setting">The setting</a>
+    <a href="#costs">Costs</a>
+  </nav>
+  <a class="btn" href="#viewing">Arrange a viewing</a>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main>
+  <section class="film" id="top" aria-label="Down through the clouds to the house, and into the hall">
+    <div class="stage">
+      <img class="still sky" src="./img/sky.webp" width="1920" height="1085" alt="Towering clouds lit pink and gold by a low sun" fetchpriority="high">
+      <div class="cap hero" data-in="0" data-out=".03">
+        <h1><span>Palm</span> <span>Court</span></h1>
+        <div class="lead">
+          <p>Come down through the clouds to a two-storey residence set between palms.</p>
+          <p class="actions"><a class="btn" href="#viewing">Arrange a viewing</a><a class="btn ghost" href="#house">See the details</a></p>
+        </div>
+      </div>
+      <div class="cap" data-in=".155" data-out=".22"><h2>Between river and sea</h2><p>The skyline on the horizon, water on both sides.</p></div>
+      <div class="cap right" data-in=".25" data-out=".32"><h2>A quiet street below</h2><p>Pools, hedges and low roofs, away from the main road.</p></div>
+      <div class="cap" data-in=".425" data-out=".53"><h2>The residence</h2><p>Stone, timber and glass around a full-height entrance.</p><p class="actions"><a class="btn" href="#viewing">Arrange a viewing</a></p></div>
+      <div class="cap right" data-in=".7" data-out=".785"><h2>Doors open</h2><p>From the front step you can see straight through to the garden.</p></div>
+      <div class="cap" data-in=".88" data-out="2"><h2>Into the hall</h2><p>Two storeys of daylight, a gallery landing and an open-tread stair.</p></div>
+    </div>
+    <div id="setting"></div>
+    <div class="plain">
+      <img src="./img/dusk.webp" width="1920" height="1080" loading="lazy" alt="The house at dusk with its windows lit">
+      <img src="./img/main-property.webp" width="1600" height="1066" loading="lazy" alt="Two-storey white and stone house with timber garage doors, a paved drive and tall palms">
+      <img src="./img/hall.webp" width="1920" height="1080" loading="lazy" alt="Double-height entrance hall with an open stair">
+    </div>
+  </section>
+
+  <section class="content house" id="house">
+    <div class="intro">
+      <h2>Everything turns around the hall</h2>
+      <p>The stair, the gallery landing and the living rooms all open from one double-height space, so the house reads clearly from the moment you step in.</p>
+    </div>
+    <div class="shots">
+      <figure class="a"><div><img src="./img/entry.webp" width="1440" height="1200" loading="lazy" alt="Glazed double doors between two stone piers"></div><figcaption><b>The entrance</b> Glazed double doors under a two-storey window.</figcaption></figure>
+      <figure class="b"><div><img src="./img/stair.webp" width="1200" height="1440" loading="lazy" alt="Open-tread timber staircase with glass balustrade"></div><figcaption><b>The stair</b> Open timber treads with a glass balustrade.</figcaption></figure>
+      <figure class="c"><div><img src="./img/gallery-wall.webp" width="880" height="1100" loading="lazy" alt="Large abstract painting on a wall lit from above"></div><figcaption><b>The picture wall</b> Lit from above, facing the stair.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>Storeys</dt><dd>Two, joined by a gallery landing</dd></div>
+      <div><dt>Garages</dt><dd>Two, with timber doors</dd></div>
+      <div><dt>Outside</dt><dd>Pool, balconies and planted drive</dd></div>
+      <div><dt>Price</dt><dd>On request</dd></div>
+    </dl>
+  </section>
+
+  <section class="content costs" id="costs">
+    <div class="intro">
+      <h2>Work out the monthly cost</h2>
+      <p>Put in your own figures. The amounts shown are only an example, not the price of the house.</p>
+    </div>
+    <form class="calc" id="calc">
+      <label for="price">Purchase price<input id="price" type="number" inputmode="numeric" min="0" step="10000" value="1000000"></label>
+      <label for="deposit">Deposit <output id="depositOut" for="deposit"></output><input id="deposit" type="range" min="0" max="80" step="1" value="25"></label>
+      <label for="rate">Interest rate <output id="rateOut" for="rate"></output><input id="rate" type="range" min="0" max="12" step="0.1" value="6"></label>
+      <label for="years">Term <output id="yearsOut" for="years"></output><input id="years" type="range" min="5" max="35" step="1" value="30"></label>
+    </form>
+    <div class="result" aria-live="polite">
+      <p>Each month</p>
+      <strong id="monthly"></strong>
+      <p id="loan"></p>
+      <small>Repayment loan. Taxes, insurance and fees are not included.</small>
+    </div>
+  </section>
+
+  <section class="content viewing" id="viewing">
+    <div class="intro">
+      <h2>Come and see it</h2>
+      <p>Choose a day that suits you and we will confirm the time.</p>
+      <p class="direct"><a id="tel"></a><a id="mail"></a></p>
+    </div>
+    <form id="enquiry">
+      <label for="fname">Name<input id="fname" name="name" autocomplete="name" required></label>
+      <label for="femail">Email<input id="femail" name="email" type="email" autocomplete="email" required></label>
+      <label for="fday">Preferred day<input id="fday" name="day" type="date" required></label>
+      <label for="ftime">Time<select id="ftime" name="time"><option>Morning</option><option>Afternoon</option><option>Dusk</option></select></label>
+      <label class="wide" for="fnote">Anything we should know (optional)<textarea id="fnote" name="note" rows="3"></textarea></label>
+      <button class="btn" type="submit">Request a viewing</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span>Palm Court</span>
+  <a href="#top">Back to the sky</a>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
